@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Token Launch Radar — every protocol DefiLlama tracks, ranked by what its launch would be worth</title>
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <p class="kicker">Token launch radar · snapshot <span id="asOf">—</span></p>
+    <h1>Which protocol launches next — and what is it worth?</h1>
+    <p class="lede">Every protocol DefiLlama tracks, checked for a token on record. The ones with none — and that are not a wrapped, staked or bridged product of one that trades — are ranked by an implied launch value built from the snapshot's own figures: TVL, seven-day change, age on record, chain count. No names are hardcoded; the model does the ranking.</p>
+    <div class="facts" id="facts"></div>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="controls" aria-label="Filters">
+    <label class="field grow">Search
+      <input id="q" type="search" placeholder="Name or slug…" autocomplete="off">
+    </label>
+    <label class="field">Category
+      <select id="category"><option value="">All categories</option></select>
+    </label>
+    <label class="field">Chain
+      <select id="chain"><option value="">All chains</option></select>
+    </label>
+    <label class="field">Min TVL
+      <select id="minTvl">
+        <option value="0" selected>Any</option>
+        <option value="5000000">$5M</option>
+        <option value="50000000">$50M</option>
+        <option value="100000000">$100M</option>
+        <option value="500000000">$500M</option>
+        <option value="1000000000">$1B</option>
+      </select>
+    </label>
+    <label class="check"><input id="watchOnly" type="checkbox"> Watchlist only</label>
+  </section>
+
+  <div class="tabs" role="tablist" aria-label="Board view">
+    <button id="tabPre" role="tab" aria-selected="true">Pre-token <span id="countPre"></span></button>
+    <button id="tabLive" role="tab" aria-selected="false">Live token <span id="countLive"></span></button>
+  </div>
+
+  <p class="hint" id="hint"></p>
+
+  <div class="tablewrap">
+    <table id="board">
+      <thead><tr id="headRow"></tr></thead>
+      <tbody id="body"></tbody>
+    </table>
+  </div>
+  <p class="foot" id="foot"></p>
+
+  <section class="sandbox" aria-label="Model sandbox">
+    <h2>Model sandbox — change the model, watch the board move</h2>
+    <p>The board above is ranked by the model as shipped. Move a slider and every implied value and rank recomputes live, from the same snapshot figures. Nothing here is saved; the shipped board.json keeps the default settings.</p>
+    <div class="sliders" id="sliders"></div>
+    <p class="sandbox-note" id="sandboxNote">Defaults: size base 1.00 · growth weight 0.90 · maturity floor 0.50 · chain bonus 0.04</p>
+    <button id="resetModel" type="button">Reset to shipped model</button>
+  </section>
+
+  <section class="method" aria-label="How the ranking works">
+    <h2>How the ranking works</h2>
+    <ol>
+      <li><strong>Pre-token.</strong> A protocol records no token when the snapshot carries no market cap, no Gecko id and no symbol for it. That is the only test, and it is the snapshot's own record.</li>
+      <li><strong>Not a product of a token that trades.</strong> Bridges, liquid staking and restaking, stablecoin wrappers, CEX venues, versioned names, wrapped or staked names and exchange names are out — each is a product of a token that already trades.</li>
+      <li><strong>Implied value.</strong> TVL × a size multiplier that tapers with size (small protocols launch near full value, giants are already priced by their TVL) × a growth multiplier from the seven-day change, clamped so one wild week cannot carry a protocol × a maturity multiplier that rises with age on record and saturates after about three years × a small chain multiplier, capped.</li>
+      <li><strong>Farm plan.</strong> Every row carries seven steps with a cost and a time, built from the protocol's own category and chains: a fresh wallet, a capital step, a weekly repeat, a 30-day hold, a points check, a gas note, a farm log.</li>
+    </ol>
+    <p class="caveat">Implied value is a model, not a price. It ranks protocols by what a launch would be worth if the market priced their TVL, growth, age and reach the way the model says — nothing here is financial advice, and no protocol on this board has announced a token.</p>
+  </section>
+</main>
+
+<dialog id="detail" aria-label="Protocol detail">
+  <div class="dlg-head">
+    <div>
+      <h2 id="dName">—</h2>
+      <p id="dMeta">—</p>
+    </div>
+    <button id="dClose" type="button" aria-label="Close">✕</button>
+  </div>
+  <div class="dlg-body" id="dBody"></div>
+</dialog>
+
+<script src="../data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
